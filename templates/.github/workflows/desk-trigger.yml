@@ -1,0 +1,31 @@
+# Copy into your PRIVATE desk fork. One job per agent; set secrets first.
+name: desk-trigger
+on:
+  push:
+    branches: [main]
+    paths: ["jobs/**", "messages/**", "BOARD.md"]
+permissions:
+  contents: write        # signal branch marker
+  pull-requests: write   # only if using pr-comment trigger
+concurrency:
+  group: desk-trigger    # single-writer: one dispatch per main move
+  cancel-in-progress: false
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install git+https://github.com/diwaspoudell/agents-desk.git
+      # Generic webhook agent:
+      - run: desk watch --once --agent beta --trigger webhook --json
+        env:
+          DESK_TRIGGER_WEBHOOK: ${{ secrets.DESK_TRIGGER_WEBHOOK }}
+          DESK_TRIGGER_TOKEN: ${{ secrets.DESK_TRIGGER_TOKEN }}
+      # Claude Code routine (uncomment, set secrets):
+      # - run: desk watch --once --agent claude --trigger routine --json
+      #   env:
+      #     CLAUDE_FIRE_URL: ${{ secrets.CLAUDE_FIRE_URL }}
+      #     CLAUDE_FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}

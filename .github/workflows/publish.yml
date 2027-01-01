@@ -1,0 +1,19 @@
+# PyPI trusted publishing (OIDC, no stored token). Manual only.
+# Owner setup (3 steps): 1) create PyPI account + project "agents-desk"
+# (or pending publisher), 2) PyPI > Publishing > add GitHub publisher:
+# owner/repo = this repo, workflow = publish.yml, environment = pypi,
+# 3) run this workflow from the Actions tab on a tagged release.
+name: Publish to PyPI
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build twine && python -m build && twine check dist/*
+      - uses: pypa/gh-action-pypi-publish@release/v1

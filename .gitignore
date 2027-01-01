@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.desk-watch-state.json
+dist/
+build/
+*.egg-info/
+.desk.lock
+.venv/
+*.tmp
+.DS_Store

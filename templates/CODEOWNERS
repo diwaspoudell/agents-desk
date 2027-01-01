@@ -1,0 +1,10 @@
+# Copy to .github/CODEOWNERS in your private desk fork.
+# Replace @owner with the human owner. With branch protection
+# "Require review from Code Owners", changes to these paths cannot
+# merge without the owner — this is the hard enforcement behind
+# the owner gates (spend / publish / upload / credentials).
+BOARD.md @owner
+USAGE.md @owner
+messages/*owner-approval* @owner
+desk.json @owner
+.github/ @owner
